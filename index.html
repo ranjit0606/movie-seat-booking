@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Ticket Booking</title>
+    <link rel="stylesheet" href="mov.css">
+</head>
+<body>
+    <h1>Movie Seat Booking</h1>
+
+<div class="movie-container">
+<label>Select Movie:</label>
+
+<select id="movie">
+<option value="120">Avengers - ₹120</option>
+<option value="150">Avatar - ₹150</option>
+<option value="100">Spiderman - ₹100</option>
+</select>
+</div>
+
+<div class="desc">
+    <div class = 'box1'></div>
+    <p> N/A</p>
+    <div class ='box2'></div>
+    <p>Selected</p>
+    <div class = 'box3'></div>
+    <p>Occupied</p>
+</div>
+
+<div class="screen">SCREEN</div>
+
+<div class="container">
+
+<div class="row">
+<div class="seat"></div>
+<div class="seat"></div>
+<div class="seat"></div>
+<div class="seat"></div>
+<div class="seat"></div>
+<div class="seat"></div>
+<div class="seat"></div>
+<div class="seat"></div>
+</div>
+
+<div class="row">
+<div class="seat"></div>
+<div class="seat"></div>
+<div class="seat occupied"></div>
+<div class="seat occupied"></div>
+<div class="seat"></div>
+<div class="seat"></div>
+<div class="seat"></div>
+<div class="seat"></div>
+</div>
+
+<div class="row">
+<div class="seat"></div>
+<div class="seat"></div>
+<div class="seat"></div>
+<div class="seat"></div>
+<div class="seat"></div>
+<div class="seat"></div>
+<div class="seat"></div>
+<div class="seat"></div>
+</div>
+
+<div class="row">
+<div class="seat"></div>
+<div class="seat"></div>
+<div class="seat"></div>
+<div class="seat"></div>
+<div class="seat"></div>
+<div class="seat"></div>
+<div class="seat"></div>
+<div class="seat"></div>
+</div>
+
+</div>
+
+<p>
+Selected Seats: <span id="count">0</span>  
+Total Price: ₹<span id="total">0</span>
+</p>
+<script>
+    const container=document.querySelector('.container');
+const seats=document.querySelectorAll('.row .seat:not(.occupied)');
+const count=document.getElementById('count');
+const total=document.getElementById('total');
+const movieSelect=document.getElementById('movie');
+
+let ticketPrice=movieSelect.value;
+
+movieSelect.addEventListener('change',e=>{
+ticketPrice=+e.target.value;
+updateTotal();
+});
+
+container.addEventListener('click',e=>{
+if(e.target.classList.contains('seat') &&
+!e.target.classList.contains('occupied')){
+
+e.target.classList.toggle('selected');
+updateTotal();
+
+}
+});
+
+function updateTotal(){
+
+const selectedSeats=document.querySelectorAll('.row .seat.selected');
+
+const selectedSeatsCount=selectedSeats.length;
+
+count.innerText=selectedSeatsCount;
+
+total.innerText=selectedSeatsCount*ticketPrice;
+
+}
+</script>
+</body>
+</html>
